@@ -1,0 +1,19 @@
+[project]
+name = "pr-reviewer"
+version = "0.1.0"
+description = "LangGraph PR code reviewer using Claude"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=1.1.6",
+    "langchain-anthropic>=1.1.0",
+    "langchain-core>=0.3",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
