@@ -159,7 +159,7 @@ async def post_node(state: ReviewState) -> dict:
 
 # --------------------------- graph ---------------------------
 
-def build_graph():
+def build_graph(checkpointer=None):
     g = StateGraph(ReviewState)
 
     g.add_node("fetch", fetch_node)
@@ -177,7 +177,7 @@ def build_graph():
     g.add_edge("format", "post")
     g.add_edge("post", END)
 
-    return g.compile()
+    return g.compile(checkpointer=checkpointer)
 
 
 graph = build_graph()

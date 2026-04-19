@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pr-reviewer
+    runtime: python
+    plan: free
+    buildCommand: pip install -e ".[server]"
+    startCommand: uvicorn pr_reviewer.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.11.9"
